@@ -1,0 +1,35 @@
+-> É como a árvore binária normal, porém tem uma regra de organização bem poderosa.
+(1) Qualquer nó será chamado de raíz
+(2) Todos os valores na subárvore esquerda devem ser menores ou iguais ao valor da raiz 
+(3) Todos os valores na subárvore direita devem ser maiores que o valor da raiz
+
+// Insere o valor na árvore
+void addTree(Tree *t, int valor) {
+    if (t->raiz == NULL) {
+        t->raiz = newNo(valor);
+    } else {
+        addNo(t->raiz, valor);
+    }
+}
+
+/**
+ * Insere o valor na árvore.
+ * O nó não pode ser nulo por definição.
+ */
+void addNo(No *no, int valor) {
+    if (valor <= no->valor) {
+        // Insere na subárvore à esquerda
+        if (no->esq != NULL) {
+            addNo(no->esq, valor);
+        } else {
+            no->esq = newNo(valor);
+        }
+    } else {
+        // Insere na subárvore à direita
+        if (no->dir != NULL) {
+            addNo(no->dir, valor);
+        } else {
+            no->dir = newNo(valor);
+        }
+    }
+}

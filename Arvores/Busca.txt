@@ -1,0 +1,48 @@
+(1) Começamos pela raíz
+(2) Compara o valor que estamos buscando com o nó atual
+(3) Se o seu valor for menor, você sabe que ele só pode estar na subárvore esquerda. 
+Então, você ignora a direita e continua a busca pela esquerda.
+(4) Se o seu valor for maior, você sabe que ele só pode estar na subárvore direita. 
+Então, você ignora a esquerda e continua a busca pela direita.
+(5) Se cairmos de uma folha, chegarmos em um elemento NULL, isso significa que o elemento não
+existe na árvore.
+
+##Versão Recursiva##
+No* buscaRec(No* no, int valor) {
+    // Caso Base 1: Chegamos a um beco sem saída.
+    if (no == NULL)
+        return NULL; 
+    
+    // Caso Base 2: Encontramos o valor!
+    else if (no->valor == valor)
+        return no; 
+    
+    // Passo Recursivo: Decide para qual lado ir.
+    else if (valor < no->valor)
+        // Busca na subárvore esquerda
+        return buscaRec(no->esq, valor); 
+    else
+        // Busca na subárvore direita
+        return buscaRec(no->dir, valor); 
+}
+
+##Versão Iterativa##
+No* buscaIterativa(No* no, int valor) {
+    No* aux = no; // 'aux' é o nosso ponteiro "viajante"
+    
+    // Enquanto não cairmos da árvore...
+    while (aux != NULL) {
+        // Encontrou!
+        if (aux->valor == valor)
+            return aux; 
+        
+        // Decide para onde ir...
+        else if (valor < aux->valor)
+            aux = aux->esq; // ...vai para a esquerda
+        else
+            aux = aux->dir; // ...vai para a direita
+    }
+    
+    // Se o 'while' terminar, caímos da árvore.
+    return NULL;
+}

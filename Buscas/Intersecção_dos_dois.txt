@@ -1,0 +1,27 @@
+Agora, podemos resolver o problema dos RGs de forma muito mais rápida, combinando o que aprendemos:
+
+Passo 1: Ordenar  
+Pegue o maior vetor (ou um dos vetores, v2 no exemplo) e ordene-o usando um algoritmo eficiente como o MergeSort.  
+Custo: O(n²lgn²).
+Passo 2: Buscar  
+Para cada elemento do vetor v1, use a Busca Binária (O(lgN)) para verificar se ele existe em v2 (que agora está ordenado).  
+Custo: n1 x O(lgN²)
+
+int interseccao(int v1[], int n1, int v2[], int n2) {
+    
+    // 1. ORDENA o vetor v2 (usando o MergeSort que já vimos)
+    mergeSort(v2, n2); [cite: 3840]
+    
+    int size = 0;
+    
+    // 2. Para cada item em v1...
+    for (int i = 0; i < n1; i++) {
+        int chave = v1[i];
+        
+        // ...FAZ UMA BUSCA BINÁRIA em v2 (que é O(lg n))
+        if (buscaBinaria(v2, n2, chave) >= 0) { [cite: 3842]
+            size++;
+        }
+    }
+    return size;
+}

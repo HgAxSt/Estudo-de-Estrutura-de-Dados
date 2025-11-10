@@ -1,0 +1,16 @@
+-> Grafo:
+    Um grafo é um conjunto de "nós", que é ligado por diversas linhas.
+
+-> Árvore: De igual forma, uma árvore é um tipo de grafo que tem duas regras:
+    # Conexo: Você pode chegar a qualquer nó seguindo as linhas.
+    # Acíclico: Não existem loops. Você não pode sair de um nó e 
+    voltar para ele sem repetir uma mesma linha.
+
+-> Árvore Enraizada: É a mais usada na computação. <-
+    # Raíz: Nó do topo - ponto de partida.
+    # Hierarquia: Todo nó (exceto a raíz) tem um pai (acima)
+    e filhos (abaixo).
+    # Folhas: Nós que não têm filhos. Ficam na parte de baixo da árvore.
+
+    
+

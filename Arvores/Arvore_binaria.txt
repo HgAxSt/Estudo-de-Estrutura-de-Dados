@@ -1,0 +1,35 @@
+-> A regra para árvores binárias é que cada nó pode ter no máximo dois filhos (esq e dir).
+
+# pra construir uma árvore em C nós precisamos de duas structs #
+(1) Uma estrutura No, que será o tijolo da árvore:
+ - int valor = dado armazenado
+ - struct No *esquerda = ponteiro para o filho da esquerda
+ - struct No *direita = ponteiro para o filho da direita
+ // 1. O "molde" do Nó 
+typedef struct No {
+    int valor;
+    struct No *esq, *dir;
+} No;
+
+// 2. A "fábrica" de Nós
+No* newNo(int valor) {
+    No* no = (No*)malloc(sizeof(No));
+    no->valor = valor;
+    no->esq = NULL; // Um novo nó sempre começa sem filhos
+    no->dir = NULL;
+    return no;
+}
+
+(2) Uma estrutura tree que serve para guardar o endereço da raíz:
+// 1. O "molde" da Árvore
+typedef struct Tree {
+    No* raiz; // Apenas um ponteiro para o nó raiz
+} Tree;
+
+// 2. A "fábrica" de Árvores
+Tree* newTree() {
+    Tree* t = (Tree*)malloc(sizeof(Tree));
+    t->raiz = NULL; // Uma árvore nova sempre começa vazia
+    return t;
+}
+

@@ -1,0 +1,81 @@
+*** Todos os algorítmos são O(n²). Ou seja, eles crescem de forma quadrática para listas grandes, oq os torna lentos.***
+------------------------------------------------------------------------------------------------------------------------
+BUBBLE SORT:
+void bubbleSort(int *V, int N) {
+    int i, continua, fim = N;
+    Produto* temp;
+
+    do { 
+        continua = 0; 
+        for (i = 0; i < fim - 1; i++) {
+            bool deve_Trocar = false;
+
+            if (V[i]->codigo > V[i + 1]-> codigo) {
+                deve_Trocar = true;
+            }
+
+            if(deve_Trocar){
+                temp = V[i];
+                V[i] = V[i + 1];
+                V[i + 1] = aux;
+                continua = 1; 
+            }
+        
+        }
+
+        fim--;
+    } while (continua != 0);
+}
+
+-> Lógica: 
+    Ele compara elementos vizinho (V[i] e V[i+1]) repetidamente e, se estiverem fora de ordem, os troca.
+Após o laço for interno terminar, o maior item do vetor "borbulha" até o final da parte não ordenada (fim-1).
+fim-- funciona, pois a última posição está garantida. Ou seja, ele usa fim-1 e fim = N, pois N seria o tamanho
+do vetor. COmo um vetor funciona de 0-N para acessar suas posições, i percorre até a última delas alocando assim
+os maiores valores no fim do vetor.
+-----------------------------------------------------------------------------------------------------------------------------
+
+INSERTION SORT:
+void insertionSort(int *Vetor, int N) {
+    int i, j, aux;
+    for (i = 1; i < N; i++) {
+        aux = Vetor[i]; // 1. Pega a "nova carta" 
+        // 2. O laço 'j' SÓ EMPURRA os maiores para a direita
+        for (j = i; (j > 0) && (aux < Vetor[j - 1]); j--) { 
+            Vetor[j] = Vetor[j - 1]; 
+        }
+        // 3. Encaixa a "nova carta" no buraco
+        Vetor[j] = aux; 
+    }
+}
+
+-> Lógica: A lógica consiste em dividir o vetor em uma parte ordenada (left) e outra não ordenada(right).
+Ele pega o primeiro item da parte não ordenada ( chave = vetor[i]; ) e insere no local correto da ordenada.
+Pra fazer isso, ele empurra todos os elementos maiores uma posição para a direita e encaixa o aux no buraco
+criado.
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+SELECTION SORT:
+
+void selectionSort(int *V, int N) {
+    int i, j, menor, troca;
+    for(i = 0; i < N-1; i++) {
+        menor = i; // 1. Assume que o menor é o primeiro
+        // 2. Procura pelo menor de verdade
+        for(j = i+1; j < N; j++) {
+            if(V[j] < V[menor])
+                menor = j;
+        }
+        // 3. Faz UMA troca, se necessário
+        if(i != menor) {
+            troca = V[i];
+            V[i] = V[menor];
+            V[menor] = troca;
+        }
+    }
+}
+
+-> Lógica: Segue a mesma lógica da parte ordenada a esquerda e não ordenada a direita. Porém, em vez de pegar o próximo item, ele vasculha
+toda a parte não ordenada (laço j) pra encontrar o menor elemento absoluto. esse é de ordenação O(n).
+###############################################################################################################################################
+

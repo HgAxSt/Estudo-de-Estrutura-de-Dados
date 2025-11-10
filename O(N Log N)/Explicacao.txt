@@ -1,0 +1,61 @@
+## O(N log N):##
+Estes algoritmos são muito mais rápidos que os $\Theta(n^2)$ para listas grandes 8888. Eles usam a estratégia de "Dividir e Conquistar".
+
+MERGE SORT:
+
+// Função auxiliar que COMBINA (intercala) duas metades ordenadas
+
+void merge(int* v1, int n1, int* v2, int n2, int* v) {
+    int top1 = 0, top2 = 0, top = 0;
+
+    // 1. Compara o topo dos dois vetores e pega o menor
+    while (top1 < n1 && top2 < n2) {
+        if (v1[top1] < v2[top2]) {
+            v[top++] = v1[top1++]; 
+        } else {
+            v[top++] = v2[top2++]; 
+        }
+    }
+    // 2. Copia o restante do vetor que não acabou
+    while (top1 < n1) {
+        v[top++] = v1[top1++]; 
+    }
+    while (top2 < n2) {
+        v[top++] = v2[top2++]; 
+    }
+}
+
+// Função principal que DIVIDE e CONQUISTA
+void mergeSort(int v[], int n) {
+    // Caso Base: vetores com 1 elemento já estão ordenados
+    if (n > 1) { 
+        int n1 = n / 2; 
+        int n2 = n - n1; 
+        
+        // Aloca memória para as metades
+        int *v1, *v2;
+        v1 = (int*) malloc(sizeof(int) * n1); 
+        v2 = (int*) malloc(sizeof(int) * n2); 
+
+        // Copia os dados para as metades
+        for (int i = 0; i < n1; i++) {
+            v1[i] = v[i]; 
+        }
+        for (int i = 0; i < n2; i++) {
+            v2[i] = v[n1 + i]; 
+        }
+
+        // Conquistar: Chama recursivamente para ordenar as metades
+        mergeSort(v1, n1); 
+        mergeSort(v2, n2); 
+
+        // Combinar: Intercala as metades ordenadas de volta no vetor original
+        merge(v1, n1, v2, n2, v); [cite: 3631, 3634]
+
+        // Libera a memória temporária
+        free(v1); 
+        free(v2); 
+    }
+}
+
+

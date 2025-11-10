@@ -1,0 +1,38 @@
+|-> Busca Binária <-|
+- A busca binária é bem rápida com tanto que o vetor esteja ordenado.
+É como procurar um nome em uma lista telefônica :
+
+Abra a lista no meio:
+1 - Veja o nome que está lá (v[meio]).
+2 - O nome que você procura (chave) vem antes ou depois?
+3 - Se vem antes (chave < v[meio]), você joga fora a metade da direita do livro e repete o processo na metade da esquerda.
+4 - Se vem depois (chave > v[meio]), você joga fora a metade da esquerda e repete o processo na metade da direita.
+5 - A cada passo, você elimina metade dos dados.
+
+// Devolve o índice da chave se encontrou, ou -1 se não encontrou.
+int buscaBinaria(int v[], int n, int chave) {
+    int ini = 0;
+    int fim = n - 1;
+
+    while (ini <= fim) { // Enquanto houver uma seção para procurar
+        // 1. Acha o meio
+        int meio = (ini + fim) / 2;
+
+        // 2. Compara
+        if (v[meio] == chave) {
+            return meio; // Achou! 
+        }
+        
+        // 3. Joga fora uma metade
+        if (chave < v[meio]) {
+            fim = meio - 1; // Joga fora a metade da direita 
+        } else {
+            ini = meio + 1; // Joga fora a metade da esquerda 
+        }
+    }
+    return -1; // Não achou 
+}
+
+A complexidade: O(lgN)
+Como você divide o problema pela metade a cada passo, o número de operações é logarítmico.
+Para um vetor de 1 bilhão de elementos, a busca binária faz no máximo 30 comparações. É incrivelmente rápido.

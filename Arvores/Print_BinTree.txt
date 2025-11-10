@@ -1,0 +1,34 @@
+(1) Percurso In-Order:
+- Visita a subárvore da esquerda primeiro
+- Visita a raíz
+- Visita a subárvore da direita
+Resultado = [Esquerda, Raíz, Direita]
+// impressao de uma arvore (em-ordem)
+void printNo (No* no) {
+    // Caso Base: Se o nó for nulo (chegamos a um beco sem saída),
+    // apenas pare e retorne.
+    if (no == NULL) {
+        return;
+    }
+    
+    // 1. Visita o ramo da ESQUERDA
+    printNo(no->esq);
+    
+    // 2. Visita a RAIZ (imprime o valor)
+    printf(" %d, ", no->valor);
+    
+    // 3. Visita o ramo da DIREITA
+    printNo(no->dir);
+}
+
+(2) Pre-Order:
+- Visita a Raíz primeiro
+- Visita a subárvore da esquerda
+- Visita a subárvore da direita
+Resultado = [Raíz, Esquerda, Direita]
+
+(3) Post-Order:
+- Visita a subárvore da Esquerda
+- Visita a subárvore da Direita
+- Visita a Raíz
+Resultado = [Esquerda, Direita, Raíz]

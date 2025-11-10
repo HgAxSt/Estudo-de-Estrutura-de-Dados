@@ -1,0 +1,38 @@
+| -> Busca Sequencial <- |
+ -> Busca por força bruta
+ -> É o método mais fácil de ecnontrar algo. É como procurar alguém em uma fila perguntando o nome dela do início ao fim.
+ Como funciona: Você percorre o vetor posição por posição (i=0, i=1, i=2, ...) e compara o elemento 
+ v[i] com a chave (o valor que você procura) .
+ -> A vantagem de usar esse modo é que o vetor não precisa estar ordenado.
+ 
+ // Devolve 1 se a chave existe, 0 se não.
+int busca (int v[], int n, int chave) {
+    for (int i = 0; i < n; i++) {
+        if (v[i] == chave) {
+            return 1; 
+        }
+    }
+    return 0; 
+}
+
+# O(n)
+-> Melhor caso: O(1), pois o item está na primeira posição.
+-> Pior caso: O(n), pois o item é o último ou não está na lista. Tivemos que percorrer a lista toda!
+
+-> Problema da intersecção O(n²):
+A apostila usa a Busca Sequencial para mostrar um problema: 
+encontrar a intersecção de dois conjuntos gigantes (ex: RGs de SP, $n_1=44$ milhões, e RGs do PR, $n_2=11$ milhões) 6.
+
+// A complexidade disto é O(n1 * n2) ou O(n^2)
+int interseccao(int v1[], int n1, int v2[], int n2) {
+    int size = 0;
+    // Para cada pessoa de SP... 
+    for (int i = 0; i < n1; i++) {
+        int chave = v1[i];
+        // ...procure em TODA a lista do PR.
+        if (busca(v2, n2, chave) >= 0) {
+            size++;
+        }
+    }
+    return size;
+}

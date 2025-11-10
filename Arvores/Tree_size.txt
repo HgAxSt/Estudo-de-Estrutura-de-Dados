@@ -1,0 +1,20 @@
+# O tamanho total de uma árvore é 1
+ (o nó raiz atual) + o tamanho de toda a subárvore esquerda + o tamanho de toda a subárvore direita . #
+
+ int size(No* no) {
+    // Caso Base: Se o nó for nulo (uma árvore vazia),
+    // o tamanho dele é 0.
+    if (no == NULL) {
+        return 0; [cite: 4153-4154]
+    } else {
+        // Passo Recursivo:
+        // 1. Calcula o tamanho da subárvore esquerda
+        int sizeEsq = size(no->esq); [cite: 4154-4155]
+        
+        // 2. Calcula o tamanho da subárvore direita
+        int sizeDir = size(no->dir); [cite: 4155-4156]
+        
+        // 3. Retorna a soma: 1 (o nó atual) + tam(esquerda) + tam(direita)
+        return 1 + sizeEsq + sizeDir; [cite: 4155-4156]
+    }
+}

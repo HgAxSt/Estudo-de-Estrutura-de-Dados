@@ -1,0 +1,58 @@
+-> Processo de duas etapas para ordenar uma lista.
+#Estratégia#
+(1) Pegamos todos os valores pegamos todos os valores não ordenados de uma lista e os 
+insrimos um a um na árvore binária de busca.
+(2) Lemos a árvore por meio de um algoritmo In-Order para colocar em ordem crescente.
+
+void TreeSort (Lista* l) {
+    // Caso base: Se a lista tem 1 ou 0 elementos, já está ordenada.
+    if (l->top <= 1) {
+        return; 
+    }
+
+    // --- ETAPA 1: INSERIR TUDO NA ÁRVORE ---
+    
+    // Cria uma nova árvore binária de busca, vazia
+    Tree* t = newTree(); 
+    
+    // Laço 'for' que percorre a lista/vetor original
+    for (int i = 0; i < l->top; i++) {
+        // Pega cada elemento da lista (l->v[i]) e o
+        // insere na árvore usando a lógica da BST que já vimos.
+        addTree(t, l->v[i]); 
+    }
+    
+    // Neste ponto, a Árvore 't' contém todos os números,
+    // mas organizados segundo a regra da BST.
+
+    // --- ETAPA 2: EXTRAIR EM ORDEM ---
+
+    // Esvazia a lista original para podermos preenchê-la de novo,
+    // desta vez na ordem certa.
+    l->top = 0; 
+
+    // Chama o "trabalhador" recursivo (percurso) para
+    // preencher a lista 'l' com os dados da árvore 't'.
+    percurso(t->raiz, l); 
+    
+    // (A Questão 97 aponta que aqui há um vazamento de memória,
+    // pois a árvore 't' nunca é liberada (free)). 
+}
+
+// Em vez de "printar", esta função adiciona o valor na lista 'l'
+void percurso (No* no, Lista* l) {
+    // Caso base: Se chegamos a um beco sem saída, retorne.
+    if (no == NULL) {
+        return; 
+    }
+    
+    // 1. Visita o ramo da ESQUERDA (os menores)
+    percurso(no->esq, l); 
+
+    // 2. Visita a RAIZ (o valor do "meio")
+    // Em vez de printf(), adicionamos o valor na lista.
+    addLista(l, no->valor);
+
+    // 3. Visita o ramo da DIREITA (os maiores)
+    percurso(no->dir, l); 
+}

@@ -1,0 +1,17 @@
+-> O treeSort tem um pior caso, que é quando a árvore fica degenerada (como uma lista ligada)
+tendo, nesse caso, desempenho O(n²). É aí que a AVL entra mantendo a árvore com
+uma altura O(lgN).
+
+AVL -> Árvore Binária de Busca Autance balanceada
+
+-> A altura das subárvores a à esquerda e direita podem variar em, no máximo, 1.
+-> Fator de Balanceamento (FB): A apostila define isso como FB(nó) = |altura(nó->esq) - altura(nó->dir)|
+-> Em uma árvore AVL, o FB de todos os nós deve ser 0 ou 1. 
+Se qualquer nó tiver um FB de 2 ou mais, a árvore é considerada "desbalanceada" .
+
+-> As Rotações:
+- Um nó é inserido de forma convencional.
+- Após inserir, fazemos o caminho de volta até a raíz
+- Em cada nó, recalculamos a altura e o FB 
+- Se você encontrar um nó que ficou desbalanceado (com FB = 2), 
+você realiza uma operação de "Rotação" para rebalancear a árvore e restaurar a propriedade da AVL.
