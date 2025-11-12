@@ -76,6 +76,6 @@ void selectionSort(int *V, int N) {
 }
 
 -> Lógica: Segue a mesma lógica da parte ordenada a esquerda e não ordenada a direita. Porém, em vez de pegar o próximo item, ele vasculha
-toda a parte não ordenada (laço j) pra encontrar o menor elemento absoluto. esse é de ordenação O(n).
+toda a parte não ordenada (laço j) pra encontrar o menor elemento absoluto. esse é de ordenação O(n²) também.
 ###############################################################################################################################################
 
